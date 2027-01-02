@@ -1,0 +1,11 @@
+<h2>Login</h2>
+<form (ngSubmit)="onSubmit()">
+  <div style="margin-bottom: 10px;">
+    <input type="email" name="email" [(ngModel)]="email" placeholder="Email" required />
+  </div>
+  <div style="margin-bottom: 10px;">
+    <input type="password" name="password" [(ngModel)]="password" placeholder="Password" required />
+  </div>
+  <button type="submit">Sign In</button>
+</form>
+<p *ngIf="errorMsg" style="color: crimson;">{{ errorMsg }}</p>

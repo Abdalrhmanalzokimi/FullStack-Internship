@@ -1,0 +1,11 @@
+﻿<h2>Login</h2>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div style="margin-bottom: 10px;">
+    <input type="email" formControlName="email" placeholder="Email" />
+  </div>
+  <div style="margin-bottom: 10px;">
+    <input type="password" formControlName="password" placeholder="Password" />
+  </div>
+  <button type="submit" [disabled]="loading">{{ loading ? 'Signing in...' : 'Sign In' }}</button>
+</form>
+<p *ngIf="errorMsg" style="color: crimson;">{{ errorMsg }}</p>

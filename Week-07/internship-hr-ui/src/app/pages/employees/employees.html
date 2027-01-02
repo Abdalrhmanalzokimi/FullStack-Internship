@@ -1,0 +1,47 @@
+﻿<h2>Employees</h2>
+
+<div style="margin-bottom: 12px; display: flex; gap: 8px;">
+  <input type="text" [(ngModel)]="search" placeholder="Search by name or email" />
+  <button type="button" (click)="page = 1; loadEmployees()">Search</button>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="saveEmployee()" style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+  <input type="text" formControlName="fullName" placeholder="Full Name" />
+  <input type="email" formControlName="email" placeholder="Email" />
+  <input type="number" formControlName="departmentId" placeholder="Department ID" />
+  <input type="number" formControlName="jobPositionId" placeholder="Job Position ID" />
+  <button type="submit">{{ editingId ? 'Update' : 'Add' }}</button>
+  <button *ngIf="editingId" type="button" (click)="cancelEdit()">Cancel</button>
+</form>
+
+<p *ngIf="errorMsg" style="color: crimson;">{{ errorMsg }}</p>
+<p *ngIf="loading">Loading...</p>
+<p *ngIf="!loading && employees.length === 0">No employees found.</p>
+
+<table *ngIf="employees.length > 0" border="1" cellpadding="8" cellspacing="0">
+  <tr>
+    <th>ID</th>
+    <th>Full Name</th>
+    <th>Email</th>
+    <th>Department</th>
+    <th>Position</th>
+    <th>Actions</th>
+  </tr>
+  <tr *ngFor="let emp of employees">
+    <td>{{ emp.id }}</td>
+    <td>{{ emp.fullName }}</td>
+    <td>{{ emp.email }}</td>
+    <td>{{ emp.departmentName || emp.department || emp.departmentId }}</td>
+    <td>{{ emp.jobPositionTitle || emp.jobPosition || emp.jobPositionId }}</td>
+    <td>
+      <button type="button" (click)="startEdit(emp)">Edit</button>
+      <button type="button" (click)="confirmDelete(emp.id)">Delete</button>
+    </td>
+  </tr>
+</table>
+
+<div style="margin-top: 12px; display: flex; gap: 8px; align-items: center;">
+  <button type="button" [disabled]="page <= 1" (click)="page = page - 1; loadEmployees()">Prev</button>
+  <span>Page {{ page }}</span>
+  <button type="button" (click)="page = page + 1; loadEmployees()">Next</button>
+</div>
