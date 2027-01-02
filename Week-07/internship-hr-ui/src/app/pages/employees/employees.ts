@@ -54,17 +54,34 @@ export class Employees implements OnInit {
       return;
     }
     this.errorMsg = '';
-    const payload = this.form.getRawValue();
 
-    if (this.editingId) {
+    const raw = this.form.getRawValue();
+    const payload: Partial<Employee> = {
+      fullName: (raw.fullName ?? '').trim(),
+      email: (raw.email ?? '').trim(),
+      departmentId: Number(raw.departmentId ?? 1),
+      jobPositionId: Number(raw.jobPositionId ?? 1)
+    };
+
+    if (this.editingId !== null) {
       this.empService.updateEmployee(this.editingId, payload).subscribe({
-        next: () => { this.cancelEdit(); this.loadEmployees(); },
-        error: (err) => { this.errorMsg = err?.status === 403 ? 'Admin role required to update.' : 'Update failed.'; }
+        next: () => {
+          this.cancelEdit();
+          this.loadEmployees();
+        },
+        error: (err) => {
+          this.errorMsg = err?.status === 403 ? 'Admin role required to update.' : 'Update failed.';
+        }
       });
     } else {
       this.empService.addEmployee(payload).subscribe({
-        next: () => { this.form.reset({ departmentId: 1, jobPositionId: 1 }); this.loadEmployees(); },
-        error: (err) => { this.errorMsg = err?.status === 403 ? 'Admin role required to add.' : 'Add failed.'; }
+        next: () => {
+          this.form.reset({ departmentId: 1, jobPositionId: 1 });
+          this.loadEmployees();
+        },
+        error: (err) => {
+          this.errorMsg = err?.status === 403 ? 'Admin role required to add.' : 'Add failed.';
+        }
       });
     }
   }
@@ -88,7 +105,9 @@ export class Employees implements OnInit {
     if (!confirm('Delete this employee?')) return;
     this.empService.deleteEmployee(id).subscribe({
       next: () => this.loadEmployees(),
-      error: (err) => { this.errorMsg = err?.status === 403 ? 'Admin role required to delete.' : 'Delete failed.'; }
+      error: (err) => {
+        this.errorMsg = err?.status === 403 ? 'Admin role required to delete.' : 'Delete failed.';
+      }
     });
   }
 }

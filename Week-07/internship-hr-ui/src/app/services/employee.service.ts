@@ -6,7 +6,7 @@ import { Employee } from '../models/employee';
 @Injectable({ providedIn: 'root' })
 export class EmployeeService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:5000/api/Employees';
+  private apiUrl = 'http://localhost:5008/api/Employees';
 
   getEmployees(search = '', page = 1, pageSize = 10): Observable<any> {
     let params = new HttpParams().set('page', page).set('pageSize', pageSize);

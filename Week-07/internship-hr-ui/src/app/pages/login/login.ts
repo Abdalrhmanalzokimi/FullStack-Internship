@@ -1,4 +1,4 @@
-﻿import { Component, inject } from '@angular/core';
+﻿import { Component, ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -15,6 +15,7 @@ export class Login {
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   loading = false;
   errorMsg = '';
@@ -27,6 +28,7 @@ export class Login {
   onSubmit(): void {
     if (this.form.invalid) {
       this.errorMsg = 'Enter a valid email and password.';
+      this.cdr.markForCheck();
       return;
     }
     this.loading = true;
@@ -36,11 +38,13 @@ export class Login {
     this.auth.login(email!, password!).subscribe({
       next: () => {
         this.loading = false;
+        this.cdr.detectChanges();
         this.router.navigate(['/dashboard']);
       },
       error: (err) => {
         this.loading = false;
         this.errorMsg = err?.status === 401 ? 'Invalid credentials.' : 'Login failed. Check API / CORS.';
+        this.cdr.detectChanges();
       }
     });
   }
